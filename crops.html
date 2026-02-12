@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Crop - Smart Agri AI Advisor</title>
+    <meta name="description" content="Select your crop for AI-powered disease detection and analysis">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Smart Agri AI</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="crops.html" class="nav-link active">Crop Analysis</a>
+                    <a href="index.html#features" class="nav-link">Features</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                </nav>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Crop Selection Section -->
+    <section class="crop-selection">
+        <div class="container">
+            <div class="section-header">
+                <h1 data-en="Select Your Crop" data-hi="अपनी फसल चुनें" data-ta="உங்கள் பயிரைத் தேர்ந்தெடுக்கவும்">
+                    Select Your Crop</h1>
+                <p data-en="Choose the crop you want to analyze for disease detection"
+                    data-hi="रोग पहचान के लिए विश्लेषण करने के लिए फसल चुनें"
+                    data-ta="நோய் கண்டறிதலுக்காக பகுப்பாய்வு செய்ய விரும்பும் பயிரைத் தேர்ந்தெடுக்கவும்">
+                    Choose the crop you want to analyze for disease detection
+                </p>
+            </div>
+
+            <div class="crops-grid">
+                <!-- Rice -->
+                <div class="crop-card" data-crop="rice">
+                    <div class="crop-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 data-en="Rice" data-hi="चावल" data-ta="அரிசி">Rice</h3>
+                    <p data-en="Paddy cultivation analysis" data-hi="धान की खेती विश्लेषण"
+                        data-ta="நெல் சாகுபடி பகுப்பாய்வு">Paddy cultivation analysis</p>
+                    <button class="btn btn-select" onclick="selectCrop('rice')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Wheat -->
+                <div class="crop-card" data-crop="wheat">
+                    <div class="crop-image">
+                        <i class="fas fa-wheat-awn"></i>
+                    </div>
+                    <h3 data-en="Wheat" data-hi="गेहूं" data-ta="கோதுமை">Wheat</h3>
+                    <p data-en="Wheat crop health monitoring" data-hi="गेहूं फसल स्वास्थ्य निगरानी"
+                        data-ta="கோதுமை பயிர் ஆரோக்கிய கண்காணிப்பு">Wheat crop health monitoring</p>
+                    <button class="btn btn-select" onclick="selectCrop('wheat')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Tomato -->
+                <div class="crop-card" data-crop="tomato">
+                    <div class="crop-image">
+                        <i class="fas fa-apple-whole"></i>
+                    </div>
+                    <h3 data-en="Tomato" data-hi="टमाटर" data-ta="தக்காளி">Tomato</h3>
+                    <p data-en="Tomato disease detection" data-hi="टमाटर रोग पहचान" data-ta="தக்காளி நோய் கண்டறிதல்">
+                        Tomato disease detection</p>
+                    <button class="btn btn-select" onclick="selectCrop('tomato')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Potato -->
+                <div class="crop-card" data-crop="potato">
+                    <div class="crop-image">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <h3 data-en="Potato" data-hi="आलू" data-ta="உருளைக்கிழங்கு">Potato</h3>
+                    <p data-en="Potato blight and disease check" data-hi="आलू ब्लाइट और रोग जांच"
+                        data-ta="உருளைக்கிழங்கு நோய் சோதனை">Potato blight and disease check</p>
+                    <button class="btn btn-select" onclick="selectCrop('potato')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Corn -->
+                <div class="crop-card" data-crop="corn">
+                    <div class="crop-image">
+                        <i class="fas fa-corn"></i>
+                    </div>
+                    <h3 data-en="Corn" data-hi="मक्का" data-ta="சோளம்">Corn</h3>
+                    <p data-en="Maize health assessment" data-hi="मक्का स्वास्थ्य मूल्यांकन"
+                        data-ta="சோள ஆரோக்கிய மதிப்பீடு">Maize health assessment</p>
+                    <button class="btn btn-select" onclick="selectCrop('corn')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Cotton -->
+                <div class="crop-card" data-crop="cotton">
+                    <div class="crop-image">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 data-en="Cotton" data-hi="कपास" data-ta="பருத்தி">Cotton</h3>
+                    <p data-en="Cotton pest and disease analysis" data-hi="कपास कीट और रोग विश्लेषण"
+                        data-ta="பருத்தி பூச்சி மற்றும் நோய் பகுப்பாய்வு">Cotton pest and disease analysis</p>
+                    <button class="btn btn-select" onclick="selectCrop('cotton')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sugarcane -->
+                <div class="crop-card" data-crop="sugarcane">
+                    <div class="crop-image">
+                        <i class="fas fa-candy-cane"></i>
+                    </div>
+                    <h3 data-en="Sugarcane" data-hi="गन्ना" data-ta="கரும்பு">Sugarcane</h3>
+                    <p data-en="Sugarcane disease monitoring" data-hi="गन्ना रोग निगरानी"
+                        data-ta="கரும்பு நோய் கண்காணிப்பு">Sugarcane disease monitoring</p>
+                    <button class="btn btn-select" onclick="selectCrop('sugarcane')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Soybean -->
+                <div class="crop-card" data-crop="soybean">
+                    <div class="crop-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 data-en="Soybean" data-hi="सोयाबीन" data-ta="சோயாபீன்">Soybean</h3>
+                    <p data-en="Soybean health diagnostics" data-hi="सोयाबीन स्वास्थ्य निदान"
+                        data-ta="சோயாபீன் ஆரோக்கிய நோயறிதல்">Soybean health diagnostics</p>
+                    <button class="btn btn-select" onclick="selectCrop('soybean')">
+                        <span data-en="Select" data-hi="चुनें" data-ta="தேர்ந்தெடுக்கவும்">Select</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-leaf"></i> Smart Agri AI</h3>
+                    <p data-en="Empowering farmers with AI-driven agricultural solutions for a sustainable future."
+                        data-hi="टिकाऊ भविष्य के लिए AI-संचालित कृषि समाधानों के साथ किसानों को सशक्त बनाना।"
+                        data-ta="நிலையான எதிர்காலத்திற்காக AI-இயங்கும் விவசாய தீர்வுகளுடன் விவசாயிகளை மேம்படுத்துதல்.">
+                        Empowering farmers with AI-driven agricultural solutions for a sustainable future.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Quick Links" data-hi="त्वरित लिंक" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-hi="होम" data-ta="முகப்பு">Home</a></li>
+                        <li><a href="crops.html" data-en="Crop Analysis" data-hi="फसल विश्लेषण"
+                                data-ta="பயிர் பகுப்பாய்வு">Crop Analysis</a></li>
+                        <li><a href="index.html#features" data-en="Features" data-hi="विशेषताएं"
+                                data-ta="அம்சங்கள்">Features</a></li>
+                        <li><a href="index.html#about" data-en="About" data-hi="के बारे में" data-ta="பற்றி">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Contact Us" data-hi="संपर्क करें" data-ta="எங்களை தொடர்பு கொள்ளுங்கள்">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> support@smartagriai.com</li>
+                        <li><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Follow Us" data-hi="हमारा अनुसरण करें" data-ta="எங்களைப் பின்தொடரவும்">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Agri AI Advisor. <span data-en="All rights reserved."
+                        data-hi="सर्वाधिकार सुरक्षित।" data-ta="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">All rights
+                        reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

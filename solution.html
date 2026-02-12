@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution & Recommendations - Smart Agri AI Advisor</title>
+    <meta name="description" content="Get AI-powered disease solutions and fertilizer recommendations">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Smart Agri AI</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="crops.html" class="nav-link">Crop Analysis</a>
+                    <a href="index.html#features" class="nav-link">Features</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                </nav>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <div class="back-button">
+                <a href="analysis.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-en="New Analysis" data-hi="नया विश्लेषण" data-ta="புதிய பகுப்பாய்வு">New Analysis</span>
+                </a>
+            </div>
+
+            <div class="section-header">
+                <h1 data-en="Analysis Results" data-hi="विश्लेषण परिणाम" data-ta="பகுப்பாய்வு முடிவுகள்">Analysis
+                    Results</h1>
+            </div>
+
+            <!-- Disease Detection Result -->
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-bug"></i>
+                    <h2 data-en="Disease Detected" data-hi="रोग का पता चला" data-ta="நோய் கண்டறியப்பட்டது">Disease
+                        Detected</h2>
+                </div>
+                <div class="result-content">
+                    <div class="disease-info">
+                        <h3 id="diseaseName">-</h3>
+                        <p class="severity" id="severityLevel">
+                            <span data-en="Severity:" data-hi="गंभीरता:" data-ta="தீவிரம்:">Severity:</span>
+                            <span class="severity-badge" id="severityBadge">-</span>
+                        </p>
+                        <p class="disease-description" id="diseaseDescription">-</p>
+                    </div>
+                    <div class="uploaded-image">
+                        <img id="resultImage" src="" alt="Analyzed crop">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment Recommendations -->
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-prescription-bottle"></i>
+                    <h2 data-en="Treatment Recommendations" data-hi="उपचार सिफारिशें" data-ta="சிகிச்சை பரிந்துரைகள்">
+                        Treatment Recommendations</h2>
+                </div>
+                <div class="result-content">
+                    <div class="treatment-steps" id="treatmentSteps">
+                        <!-- Treatment steps will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fertilizer Recommendations -->
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-flask"></i>
+                    <h2 data-en="Fertilizer Recommendations" data-hi="उर्वरक सिफारिशें" data-ta="உர பரிந்துரைகள்">
+                        Fertilizer Recommendations</h2>
+                </div>
+                <div class="result-content">
+                    <div class="fertilizer-grid" id="fertilizerGrid">
+                        <!-- Fertilizer recommendations will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Suggestions -->
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h2 data-en="Weather-Based Advice" data-hi="मौसम-आधारित सलाह" data-ta="வானிலை அடிப்படையிலான ஆலோசனை">
+                        Weather-Based Advice</h2>
+                </div>
+                <div class="result-content">
+                    <div class="weather-info">
+                        <div class="weather-current">
+                            <i class="fas fa-sun weather-icon"></i>
+                            <div class="weather-details">
+                                <h3 id="weatherCondition">-</h3>
+                                <p id="weatherTemp">-</p>
+                                <p id="weatherHumidity">-</p>
+                            </div>
+                        </div>
+                        <div class="weather-advice" id="weatherAdvice">
+                            <!-- Weather advice will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Advice Section -->
+            <div class="result-card voice-card">
+                <div class="result-header">
+                    <i class="fas fa-volume-up"></i>
+                    <h2 data-en="Voice Guidance" data-hi="आवाज मार्गदर्शन" data-ta="குரல் வழிகாட்டுதல்">Voice Guidance
+                    </h2>
+                </div>
+                <div class="result-content">
+                    <p data-en="Listen to the complete advice in your preferred language"
+                        data-hi="अपनी पसंदीदा भाषा में पूर्ण सलाह सुनें"
+                        data-ta="உங்கள் விருப்பமான மொழியில் முழுமையான ஆலோசனையைக் கேளுங்கள்">
+                        Listen to the complete advice in your preferred language
+                    </p>
+                    <div class="voice-controls">
+                        <button class="btn btn-primary btn-voice" onclick="speakAdvice()">
+                            <i class="fas fa-play"></i>
+                            <span data-en="Play Voice Advice" data-hi="आवाज सलाह चलाएं"
+                                data-ta="குரல் ஆலோசனையை இயக்கவும்">Play Voice Advice</span>
+                        </button>
+                        <button class="btn btn-secondary btn-voice" onclick="stopSpeaking()">
+                            <i class="fas fa-stop"></i>
+                            <span data-en="Stop" data-hi="रोकें" data-ta="நிறுத்து">Stop</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="crops.html" class="btn btn-primary">
+                    <i class="fas fa-redo"></i>
+                    <span data-en="Analyze Another Crop" data-hi="दूसरी फसल का विश्लेषण करें"
+                        data-ta="மற்றொரு பயிரை பகுப்பாய்வு செய்யவும்">Analyze Another Crop</span>
+                </a>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    <span data-en="Print Report" data-hi="रिपोर्ट प्रिंट करें" data-ta="அறிக்கையை அச்சிடவும்">Print
+                        Report</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-leaf"></i> Smart Agri AI</h3>
+                    <p data-en="Empowering farmers with AI-driven agricultural solutions for a sustainable future."
+                        data-hi="टिकाऊ भविष्य के लिए AI-संचालित कृषि समाधानों के साथ किसानों को सशक्त बनाना।"
+                        data-ta="நிலையான எதிர்காலத்திற்காக AI-இயங்கும் விவசாய தீர்வுகளுடன் விவசாயிகளை மேம்படுத்துதல்.">
+                        Empowering farmers with AI-driven agricultural solutions for a sustainable future.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Quick Links" data-hi="त्वरित लिंक" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-hi="होम" data-ta="முகப்பு">Home</a></li>
+                        <li><a href="crops.html" data-en="Crop Analysis" data-hi="फसल विश्लेषण"
+                                data-ta="பயிர் பகுப்பாய்வு">Crop Analysis</a></li>
+                        <li><a href="index.html#features" data-en="Features" data-hi="विशेषताएं"
+                                data-ta="அம்சங்கள்">Features</a></li>
+                        <li><a href="index.html#about" data-en="About" data-hi="के बारे में" data-ta="பற்றி">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Contact Us" data-hi="संपर्क करें" data-ta="எங்களை தொடர்பு கொள்ளுங்கள்">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> support@smartagriai.com</li>
+                        <li><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Follow Us" data-hi="हमारा अनुसरण करें" data-ta="எங்களைப் பின்தொடரவும்">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Agri AI Advisor. <span data-en="All rights reserved."
+                        data-hi="सर्वाधिकार सुरक्षित।" data-ta="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">All rights
+                        reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

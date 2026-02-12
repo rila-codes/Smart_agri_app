@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis - Smart Agri AI Advisor</title>
+    <meta name="description" content="Upload crop image for AI-powered disease detection">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Smart Agri AI</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="crops.html" class="nav-link">Crop Analysis</a>
+                    <a href="index.html#features" class="nav-link">Features</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                </nav>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Analysis Section -->
+    <section class="analysis-section">
+        <div class="container">
+            <div class="back-button">
+                <a href="crops.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-en="Back to Crops" data-hi="फसलों पर वापस जाएं" data-ta="பயிர்களுக்குத் திரும்பு">Back to
+                        Crops</span>
+                </a>
+            </div>
+
+            <div class="section-header">
+                <h1 data-en="Upload Crop Image" data-hi="फसल की तस्वीर अपलोड करें"
+                    data-ta="பயிர் படத்தைப் பதிவேற்றவும்">Upload Crop Image</h1>
+                <p class="selected-crop-info">
+                    <span data-en="Selected Crop:" data-hi="चयनित फसल:" data-ta="தேர்ந்தெடுக்கப்பட்ட பயிர்:">Selected
+                        Crop:</span>
+                    <strong id="cropName">-</strong>
+                </p>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-container" id="uploadContainer">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3 data-en="Drag & Drop Image Here" data-hi="यहां तस्वीर खींचें और छोड़ें"
+                        data-ta="படத்தை இங்கே இழுத்து விடவும்">Drag & Drop Image Here</h3>
+                    <p data-en="or" data-hi="या" data-ta="அல்லது">or</p>
+                    <label for="fileInput" class="btn btn-primary">
+                        <i class="fas fa-folder-open"></i>
+                        <span data-en="Browse Files" data-hi="फ़ाइलें ब्राउज़ करें" data-ta="கோப்புகளை உலாவவும்">Browse
+                            Files</span>
+                    </label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <p class="upload-hint" data-en="Supported formats: JPG, PNG, JPEG (Max 5MB)"
+                        data-hi="समर्थित प्रारूप: JPG, PNG, JPEG (अधिकतम 5MB)"
+                        data-ta="ஆதரிக்கப்படும் வடிவங்கள்: JPG, PNG, JPEG (அதிகபட்சம் 5MB)">
+                        Supported formats: JPG, PNG, JPEG (Max 5MB)
+                    </p>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImage" src="" alt="Uploaded crop image">
+                    <div class="preview-actions">
+                        <button class="btn btn-danger" onclick="removeImage()">
+                            <i class="fas fa-trash"></i>
+                            <span data-en="Remove" data-hi="हटाएं" data-ta="அகற்று">Remove</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="analyzeImage()">
+                            <i class="fas fa-microscope"></i>
+                            <span data-en="Analyze Image" data-hi="तस्वीर का विश्लेषण करें"
+                                data-ta="படத்தை பகுப்பாய்வு செய்யவும்">Analyze Image</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Animation -->
+                <div class="loading-container" id="loadingContainer" style="display: none;">
+                    <div class="spinner"></div>
+                    <h3 data-en="Analyzing Image..." data-hi="तस्वीर का विश्लेषण हो रहा है..."
+                        data-ta="படம் பகுப்பாய்வு செய்யப்படுகிறது...">Analyzing Image...</h3>
+                    <p data-en="Our AI is examining your crop for diseases and issues"
+                        data-hi="हमारा AI आपकी फसल में बीमारियों और समस्याओं की जांच कर रहा है"
+                        data-ta="எங்கள் AI உங்கள் பயிரில் நோய்கள் மற்றும் சிக்கல்களை ஆராய்கிறது">
+                        Our AI is examining your crop for diseases and issues
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">0%</p>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="tips-section">
+                <h3><i class="fas fa-lightbulb"></i> <span data-en="Tips for Better Results"
+                        data-hi="बेहतर परिणामों के लिए सुझाव" data-ta="சிறந்த முடிவுகளுக்கான குறிப்புகள்">Tips for
+                        Better Results</span></h3>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check"></i> <span data-en="Take clear, well-lit photos"
+                            data-hi="स्पष्ट, अच्छी रोशनी वाली तस्वीरें लें"
+                            data-ta="தெளிவான, நன்கு ஒளிரும் புகைப்படங்களை எடுக்கவும்">Take clear, well-lit photos</span>
+                    </li>
+                    <li><i class="fas fa-check"></i> <span data-en="Focus on affected areas of the plant"
+                            data-hi="पौधे के प्रभावित क्षेत्रों पर ध्यान दें"
+                            data-ta="செடியின் பாதிக்கப்பட்ட பகுதிகளில் கவனம் செலுத்தவும்">Focus on affected areas of the
+                            plant</span></li>
+                    <li><i class="fas fa-check"></i> <span data-en="Avoid blurry or distant shots"
+                            data-hi="धुंधली या दूर की तस्वीरों से बचें"
+                            data-ta="மங்கலான அல்லது தொலைவு காட்சிகளைத் தவிர்க்கவும்">Avoid blurry or distant
+                            shots</span></li>
+                    <li><i class="fas fa-check"></i> <span data-en="Capture multiple angles if possible"
+                            data-hi="यदि संभव हो तो कई कोणों से तस्वीरें लें"
+                            data-ta="முடிந்தால் பல கோணங்களைப் பிடிக்கவும்">Capture multiple angles if possible</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-leaf"></i> Smart Agri AI</h3>
+                    <p data-en="Empowering farmers with AI-driven agricultural solutions for a sustainable future."
+                        data-hi="टिकाऊ भविष्य के लिए AI-संचालित कृषि समाधानों के साथ किसानों को सशक्त बनाना।"
+                        data-ta="நிலையான எதிர்காலத்திற்காக AI-இயங்கும் விவசாய தீர்வுகளுடன் விவசாயிகளை மேம்படுத்துதல்.">
+                        Empowering farmers with AI-driven agricultural solutions for a sustainable future.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Quick Links" data-hi="त्वरित लिंक" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-hi="होम" data-ta="முகப்பு">Home</a></li>
+                        <li><a href="crops.html" data-en="Crop Analysis" data-hi="फसल विश्लेषण"
+                                data-ta="பயிர் பகுப்பாய்வு">Crop Analysis</a></li>
+                        <li><a href="index.html#features" data-en="Features" data-hi="विशेषताएं"
+                                data-ta="அம்சங்கள்">Features</a></li>
+                        <li><a href="index.html#about" data-en="About" data-hi="के बारे में" data-ta="பற்றி">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Contact Us" data-hi="संपर्क करें" data-ta="எங்களை தொடர்பு கொள்ளுங்கள்">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> support@smartagriai.com</li>
+                        <li><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Follow Us" data-hi="हमारा अनुसरण करें" data-ta="எங்களைப் பின்தொடரவும்">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Agri AI Advisor. <span data-en="All rights reserved."
+                        data-hi="सर्वाधिकार सुरक्षित।" data-ta="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">All rights
+                        reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

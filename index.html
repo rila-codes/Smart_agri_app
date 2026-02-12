@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agri AI Advisor - Home</title>
+    <meta name="description" content="AI-powered crop disease detection and agricultural advice for farmers">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>Smart Agri AI</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="crops.html" class="nav-link">Crop Analysis</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-en="Empowering Farmers with AI Technology" data-hi="AI तकनीक से किसानों को सशक्त बनाना" data-ta="AI தொழில்நுட்பத்துடன் விவசாயிகளை மேம்படுத்துதல்">
+                    Empowering Farmers with AI Technology
+                </h1>
+                <p class="hero-subtitle" data-en="Detect crop diseases instantly, get expert recommendations, and boost your harvest" data-hi="फसल रोगों का तुरंत पता लगाएं, विशेषज्ञ सिफारिशें प्राप्त करें और अपनी फसल बढ़ाएं" data-ta="பயிர் நோய்களை உடனடியாக கண்டறிந்து, நிபுணர் பரிந்துரைகளைப் பெற்று, உங்கள் அறுவடையை அதிகரிக்கவும்">
+                    Detect crop diseases instantly, get expert recommendations, and boost your harvest
+                </p>
+                <div class="hero-buttons">
+                    <a href="crops.html" class="btn btn-primary">
+                        <i class="fas fa-camera"></i>
+                        <span data-en="Start Analysis" data-hi="विश्लेषण शुरू करें" data-ta="பகுப்பாய்வைத் தொடங்கவும்">Start Analysis</span>
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        <span data-en="Learn More" data-hi="और जानें" data-ta="மேலும் அறிக">Learn More</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <h3>10,000+</h3>
+                <p data-en="Farmers Helped" data-hi="किसानों की मदद की" data-ta="விவசாயிகளுக்கு உதவியது">Farmers Helped</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-seedling"></i>
+                <h3>50+</h3>
+                <p data-en="Crops Supported" data-hi="फसलें समर्थित" data-ta="பயிர்கள் ஆதரிக்கப்படுகின்றன">Crops Supported</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-chart-line"></i>
+                <h3>95%</h3>
+                <p data-en="Accuracy Rate" data-hi="सटीकता दर" data-ta="துல்லியம் விகிதம்">Accuracy Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-en="Our Features" data-hi="हमारी विशेषताएं" data-ta="எங்கள் அம்சங்கள்">Our Features</h2>
+                <p data-en="Advanced AI-powered tools to help you grow better crops" data-hi="बेहतर फसल उगाने में मदद के लिए उन्नत AI-संचालित उपकरण" data-ta="சிறந்த பயிர்களை வளர்க்க உதவும் மேம்பட்ட AI-இயங்கும் கருவிகள்">
+                    Advanced AI-powered tools to help you grow better crops
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-en="AI Disease Detection" data-hi="AI रोग पहचान" data-ta="AI நோய் கண்டறிதல்">AI Disease Detection</h3>
+                    <p data-en="Upload crop images and get instant disease diagnosis with high accuracy" data-hi="फसल की तस्वीरें अपलोड करें और उच्च सटीकता के साथ तत्काल रोग निदान प्राप्त करें" data-ta="பயிர் படங்களைப் பதிவேற்றி, உயர் துல்லியத்துடன் உடனடி நோய் கண்டறிதலைப் பெறுங்கள்">
+                        Upload crop images and get instant disease diagnosis with high accuracy
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 data-en="Fertilizer Recommendations" data-hi="उर्वरक सिफारिशें" data-ta="உர பரிந்துரைகள்">Fertilizer Recommendations</h3>
+                    <p data-en="Get personalized fertilizer suggestions based on crop type and soil conditions" data-hi="फसल के प्रकार और मिट्टी की स्थिति के आधार पर व्यक्तिगत उर्वरक सुझाव प्राप्त करें" data-ta="பயிர் வகை மற்றும் மண் நிலைமைகளின் அடிப்படையில் தனிப்பயனாக்கப்பட்ட உர பரிந்துரைகளைப் பெறுங்கள்">
+                        Get personalized fertilizer suggestions based on crop type and soil conditions
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 data-en="Weather Insights" data-hi="मौसम की जानकारी" data-ta="வானிலை நுண்ணறிவு">Weather Insights</h3>
+                    <p data-en="Receive weather-based farming advice to optimize your crop care" data-hi="अपनी फसल देखभाल को अनुकूलित करने के लिए मौसम-आधारित खेती सलाह प्राप्त करें" data-ta="உங்கள் பயிர் பராமரிப்பை மேம்படுத்த வானிலை அடிப்படையிலான விவசாய ஆலோசனையைப் பெறுங்கள்">
+                        Receive weather-based farming advice to optimize your crop care
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h3 data-en="Voice Guidance" data-hi="आवाज मार्गदर्शन" data-ta="குரல் வழிகாட்டுதல்">Voice Guidance</h3>
+                    <p data-en="Listen to advice in your preferred language - Tamil, Hindi, or English" data-hi="अपनी पसंदीदा भाषा में सलाह सुनें - तमिल, हिंदी या अंग्रेजी" data-ta="உங்கள் விருப்பமான மொழியில் ஆலோசனையைக் கேளுங்கள் - தமிழ், இந்தி அல்லது ஆங்கிலம்">
+                        Listen to advice in your preferred language - Tamil, Hindi, or English
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-en="Mobile Friendly" data-hi="मोबाइल के अनुकूल" data-ta="மொபைல் நட்பு">Mobile Friendly</h3>
+                    <p data-en="Access our platform anywhere, anytime from your smartphone or tablet" data-hi="अपने स्मार्टफोन या टैबलेट से कहीं भी, कभी भी हमारे प्लेटफ़ॉर्म तक पहुंचें" data-ta="உங்கள் ஸ்மார்ட்போன் அல்லது டேப்லெட்டிலிருந்து எங்கும், எப்போதும் எங்கள் தளத்தை அணுகவும்">
+                        Access our platform anywhere, anytime from your smartphone or tablet
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 data-en="Expert Knowledge" data-hi="विशेषज्ञ ज्ञान" data-ta="நிபுணர் அறிவு">Expert Knowledge</h3>
+                    <p data-en="Access a comprehensive database of agricultural best practices and solutions" data-hi="कृषि सर्वोत्तम प्रथाओं और समाधानों के व्यापक डेटाबेस तक पहुंचें" data-ta="விவசாய சிறந்த நடைமுறைகள் மற்றும் தீர்வுகளின் விரிவான தரவுத்தளத்தை அணுகவும்">
+                        Access a comprehensive database of agricultural best practices and solutions
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-en="How It Works" data-hi="यह कैसे काम करता है" data-ta="இது எவ்வாறு செயல்படுகிறது">How It Works</h2>
+                <p data-en="Simple steps to get expert agricultural advice" data-hi="विशेषज्ञ कृषि सलाह प्राप्त करने के लिए सरल कदम" data-ta="நிபுணர் விவசாய ஆலோசனையைப் பெற எளிய படிகள்">
+                    Simple steps to get expert agricultural advice
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-hand-pointer"></i>
+                    <h3 data-en="Select Your Crop" data-hi="अपनी फसल चुनें" data-ta="உங்கள் பயிரைத் தேர்ந்தெடுக்கவும்">Select Your Crop</h3>
+                    <p data-en="Choose from a wide variety of crops including rice, wheat, tomato, and more" data-hi="चावल, गेहूं, टमाटर और अधिक सहित विभिन्न प्रकार की फसलों में से चुनें" data-ta="அரிசி, கோதுமை, தக்காளி மற்றும் பலவற்றை உள்ளடக்கிய பல்வேறு பயிர்களிலிருந்து தேர்வு செய்யவும்">
+                        Choose from a wide variety of crops including rice, wheat, tomato, and more
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-camera"></i>
+                    <h3 data-en="Upload Image" data-hi="तस्वीर अपलोड करें" data-ta="படத்தைப் பதிவேற்றவும்">Upload Image</h3>
+                    <p data-en="Take a clear photo of the affected crop and upload it for analysis" data-hi="प्रभावित फसल की स्पष्ट तस्वीर लें और विश्लेषण के लिए अपलोड करें" data-ta="பாதிக்கப்பட்ட பயிரின் தெளிவான புகைப்படத்தை எடுத்து பகுப்பாய்வுக்காக பதிவேற்றவும்">
+                        Take a clear photo of the affected crop and upload it for analysis
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-cogs"></i>
+                    <h3 data-en="AI Analysis" data-hi="AI विश्लेषण" data-ta="AI பகுப்பாய்வு">AI Analysis</h3>
+                    <p data-en="Our advanced AI analyzes the image and detects any diseases or issues" data-hi="हमारा उन्नत AI छवि का विश्लेषण करता है और किसी भी बीमारी या समस्या का पता लगाता है" data-ta="எங்கள் மேம்பட்ட AI படத்தை பகுப்பாய்வு செய்து நோய்கள் அல்லது சிக்கல்களைக் கண்டறியும்">
+                        Our advanced AI analyzes the image and detects any diseases or issues
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3 data-en="Get Solutions" data-hi="समाधान प्राप्त करें" data-ta="தீர்வுகளைப் பெறுங்கள்">Get Solutions</h3>
+                    <p data-en="Receive detailed recommendations, fertilizer advice, and treatment plans" data-hi="विस्तृत सिफारिशें, उर्वरक सलाह और उपचार योजनाएं प्राप्त करें" data-ta="விரிவான பரிந்துரைகள், உர ஆலோசனை மற்றும் சிகிச்சை திட்டங்களைப் பெறுங்கள்">
+                        Receive detailed recommendations, fertilizer advice, and treatment plans
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-en="About Smart Agri AI" data-hi="स्मार्ट एग्री AI के बारे में" data-ta="ஸ்மார்ட் அக்ரி AI பற்றி">About Smart Agri AI</h2>
+                    <p data-en="We are dedicated to empowering farmers with cutting-edge AI technology to improve crop health, increase yields, and promote sustainable farming practices. Our platform combines advanced machine learning with agricultural expertise to provide accurate, actionable insights." data-hi="हम फसल स्वास्थ्य में सुधार, उपज बढ़ाने और टिकाऊ खेती प्रथाओं को बढ़ावा देने के लिए अत्याधुनिक AI तकनीक के साथ किसानों को सशक्त बनाने के लिए समर्पित हैं। हमारा प्लेटफ़ॉर्म सटीक, कार्रवाई योग्य अंतर्दृष्टि प्रदान करने के लिए उन्नत मशीन लर्निंग को कृषि विशेषज्ञता के साथ जोड़ता है।" data-ta="பயிர் ஆரோக்கியத்தை மேம்படுத்தவும், விளைச்சலை அதிகரிக்கவும், நிலையான விவசாய நடைமுறைகளை ஊக்குவிக்கவும் அதிநவீன AI தொழில்நுட்பத்துடன் விவசாயிகளை மேம்படுத்துவதில் நாங்கள் அர்ப்பணிப்புடன் உள்ளோம். எங்கள் தளம் துல்லியமான, செயல்படக்கூடிய நுண்ணறிவுகளை வழங்க மேம்பட்ட இயந்திர கற்றலை விவசாய நிபுணத்துவத்துடன் இணைக்கிறது.">
+                        We are dedicated to empowering farmers with cutting-edge AI technology to improve crop health, increase yields, and promote sustainable farming practices. Our platform combines advanced machine learning with agricultural expertise to provide accurate, actionable insights.
+                    </p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> <span data-en="24/7 AI-powered support" data-hi="24/7 AI-संचालित सहायता" data-ta="24/7 AI-இயங்கும் ஆதரவு">24/7 AI-powered support</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Multi-language accessibility" data-hi="बहु-भाषा पहुंच" data-ta="பல மொழி அணுகல்">Multi-language accessibility</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Scientifically validated recommendations" data-hi="वैज्ञानिक रूप से मान्य सिफारिशें" data-ta="அறிவியல் ரீதியாக சரிபார்க்கப்பட்ட பரிந்துரைகள்">Scientifically validated recommendations</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Free for all farmers" data-hi="सभी किसानों के लिए मुफ्त" data-ta="அனைத்து விவசாயிகளுக்கும் இலவசம்">Free for all farmers</span></li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop" alt="Farmer using technology">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-leaf"></i> Smart Agri AI</h3>
+                    <p data-en="Empowering farmers with AI-driven agricultural solutions for a sustainable future." data-hi="टिकाऊ भविष्य के लिए AI-संचालित कृषि समाधानों के साथ किसानों को सशक्त बनाना।" data-ta="நிலையான எதிர்காலத்திற்காக AI-இயங்கும் விவசாய தீர்வுகளுடன் விவசாயிகளை மேம்படுத்துதல்.">
+                        Empowering farmers with AI-driven agricultural solutions for a sustainable future.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Quick Links" data-hi="त्वरित लिंक" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-en="Home" data-hi="होम" data-ta="முகப்பு">Home</a></li>
+                        <li><a href="crops.html" data-en="Crop Analysis" data-hi="फसल विश्लेषण" data-ta="பயிர் பகுப்பாய்வு">Crop Analysis</a></li>
+                        <li><a href="#features" data-en="Features" data-hi="विशेषताएं" data-ta="அம்சங்கள்">Features</a></li>
+                        <li><a href="#about" data-en="About" data-hi="के बारे में" data-ta="பற்றி">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Contact Us" data-hi="संपर्क करें" data-ta="எங்களை தொடர்பு கொள்ளுங்கள்">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> support@smartagriai.com</li>
+                        <li><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-en="Follow Us" data-hi="हमारा अनुसरण करें" data-ta="எங்களைப் பின்தொடரவும்">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Agri AI Advisor. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।" data-ta="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
